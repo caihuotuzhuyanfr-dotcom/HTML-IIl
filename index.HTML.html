@@ -2,109 +2,140 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT-Майбутнє | Ліцей №14</title>
+    <title>Програмування та Ліцей №14 Чернівці</title>
     <style>
-        :root {
-            --primary: #2563eb;
-            --dark: #1e293b;
-            --light: #f8fafc;
-        }
         body {
-            font-family: 'Segoe UI', sans-serif;
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
             margin: 0;
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
+            padding: 0;
         }
         header {
-            background: linear-gradient(135deg, #1e293b, #2563eb);
+            background-color: #1f3c88;
             color: white;
-            padding: 60px 20px;
+            padding: 20px;
             text-align: center;
         }
-        .container {
-            max-width: 800px;
-            margin: -40px auto 40px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        nav {
+            background-color: #2a5298;
+            padding: 10px;
+            text-align: center;
         }
-        h1 { margin: 0; font-size: 2.5rem; }
-        .course-card {
-            border-left: 5px solid var(--primary);
-            background: #eff6ff;
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 20px;
+        }
+        footer {
+            background-color: #1f3c88;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
             padding: 15px;
-            margin: 20px 0;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
         form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 30px;
+            background: white;
             padding: 20px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: auto;
         }
-        input, select, button {
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #cbd5e1;
-            font-size: 1rem;
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
         }
         button {
-            background: var(--primary);
+            background-color: #1f3c88;
             color: white;
             border: none;
             cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
         }
-        button:hover { background: #1d4ed8; }
-        footer { text-align: center; color: #64748b; font-size: 0.9rem; }
+        button:hover {
+            background-color: #16336d;
+        }
     </style>
 </head>
 <body>
+    <header>
+        <h1>Світ програмування</h1>
+        <p>Навчайся та розвивайся разом з Ліцеєм №14 м. Чернівці</p>
+    </header>
 
-<header>
-    <h1>Світ Програмування</h1>
-    <p>Твій старт в IT разом з Чернівецьким ліцеєм №14</p>
-</header>
+    <nav>
+        <a href="#languages">Мови програмування</a>
+        <a href="#tools">Інструменти</a>
+        <a href="#signup">Запис у ліцей</a>
+        <a href="#contact">Контакти</a>
+    </nav>
 
-<div class="container">
-    <h2>Чому варто вчити кодинг?</h2>
-    <p>Програмування — це не просто мови, це вміння створювати власні світи, ігри та корисні додатки.</p>
+    <section id="languages">
+        <h2>Популярні мови програмування</h2>
+        <div class="card">
+            <h3>Python</h3>
+            <p>Проста та потужна мова для аналізу даних, веб-розробки та штучного інтелекту.</p>
+        </div>
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Основна мова для створення інтерактивних веб-сайтів.</p>
+        </div>
+        <div class="card">
+            <h3>C++</h3>
+            <p>Мова для системного програмування, ігор та високопродуктивних застосунків.</p>
+        </div>
+    </section>
 
-    <div class="course-card">
-        <h3>🚀 Напрямки навчання:</h3>
+    <section id="tools">
+        <h2>Корисні інструменти</h2>
         <ul>
-            <li>HTML/CSS — створення сайтів</li>
-            <li>Python — штучний інтелект та боти</li>
-            <li>JavaScript — інтерактивність</li>
+            <li>Visual Studio Code</li>
+            <li>Git та GitHub</li>
+            <li>Docker</li>
         </ul>
-    </div>
+    </section>
 
-    <h2>Записатися в Ліцей №14 (м. Чернівці)</h2>
-    <p>Заповни анкету, щоб приєднатися до нашої спільноти юних програмістів!</p>
+    <section id="signup">
+        <h2>Запис у Ліцей №14 м. Чернівці</h2>
+        <form>
+            <label for="name">Ваше ім’я:</label>
+            <input type="text" id="name" name="name" required>
 
-    <form action="#">
-        <input type="text" placeholder="Твоє ім'я та прізвище" required>
-        <input type="email" placeholder="Твій Email" required>
-        <select required>
-            <option value="">Оберіть клас</option>
-            <option value="8">8 клас</option>
-            <option value="9">9 клас</option>
-            <option value="10">10 клас</option>
-            <option value="11">11 клас</option>
-        </select>
-        <button type="submit">Надіслати заявку</button>
-    </form>
-</div>
+            <label for="email">Електронна пошта:</label>
+            <input type="email" id="email" name="email" required>
 
-<footer>
-    <p>&copy; 2024 Чернівецький ліцей №14. Всі права захищені.</p>
-</footer>
+            <label for="phone">Телефон:</label>
+            <input type="tel" id="phone" name="phone" required>
 
+            <label for="message">Додаткова інформація:</label>
+            <textarea id="message" name="message"></textarea>
+
+            <button type="submit">Записатися</button>
+        </form>
+    </section>
+
+    <section id="contact">
+        <h2>Контакти</h2>
+        <p>Адреса: м. Чернівці, вул. Шкільна, 14</p>
+        <p>Email: <a href="mailto:info@lyceum14.cv.ua">info@lyceum14.cv.ua</a></p>
+        <p>Телефон: +380-xx-xxx-xx-xx</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ліцей №14 Чернівці. Світ програмування для кожного!</p>
+    </footer>
 </body>
 </html>
