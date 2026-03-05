@@ -1,148 +1,237 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Світ Програмування</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: white;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeBit — Програмування легко та цікаво</title>
+  <style>
+    :root {
+      --primary: #00d4ff;
+      --dark: #0d1117;
+      --gray: #161b22;
+      --light: #c9d1d9;
+      --accent: #58a6ff;
+    }
 
-        header {
-            text-align: center;
-            padding: 40px;
-            background: rgba(0,0,0,0.6);
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        header h1 {
-            font-size: 40px;
-        }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0d1117 0%, #0a0e14 100%);
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-        nav {
-            text-align: center;
-            background: #111;
-            padding: 15px;
-        }
+    header {
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #30363d;
+    }
 
-        nav a {
-            color: #00ffcc;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
 
-        section {
-            padding: 40px;
-            text-align: center;
-        }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+    }
 
-        .card {
-            background: rgba(255,255,255,0.1);
-            padding: 20px;
-            margin: 20px auto;
-            width: 80%;
-            border-radius: 15px;
-            box-shadow: 0 0 15px #00ffcc;
-        }
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
 
-        form {
-            background: rgba(0,0,0,0.7);
-            padding: 30px;
-            border-radius: 15px;
-            width: 60%;
-            margin: auto;
-        }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
 
-        input, select {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-        }
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(0,212,255,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(88,166,255,0.06) 0%, transparent 50%);
+    }
 
-        button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            background: #00ffcc;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    .hero-content {
+      max-width: 900px;
+    }
 
-        button:hover {
-            background: #00ccaa;
-        }
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #00d4ff, #58a6ff, #a5d8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #111;
-            margin-top: 40px;
-        }
-    </style>
+    .subtitle {
+      font-size: 1.4rem;
+      margin-bottom: 2.5rem;
+      color: #8b949e;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(88,166,255,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(88,166,255,0.45);
+      background: #79c0ff;
+    }
+
+    .languages {
+      padding: 6rem 5% 8rem;
+      text-align: center;
+      background: var(--gray);
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      transition: all 0.35s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 40px rgba(0,212,255,0.12);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #8b949e;
+      border-top: 1px solid #30363d;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1 { font-size: 3.8rem; }
+      .subtitle { font-size: 1.2rem; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>💻 Світ Програмування</h1>
-    <p>Вивчай код — створюй майбутнє!</p>
-</header>
+  <header>
+    <nav>
+      <a href="#" class="logo">CodeBit</a>
+      <div class="nav-links">
+        <a href="#languages">Мови</a>
+        <a href="#">Курси</a>
+        <a href="#">Статті</a>
+        <a href="#">Спільнота</a>
+      </div>
+    </nav>
+  </header>
 
-<nav>
-    <a href="#about">Про програмування</a>
-    <a href="#languages">Мови</a>
-    <a href="#apply">Запис до ліцею</a>
-</nav>
-
-<section id="about">
-    <div class="card">
-        <h2>Що таке програмування?</h2>
-        <p>
-            Програмування — це створення програм, сайтів, ігор та додатків.
-            Завдяки коду ти можеш створити власну гру, сайт або навіть операційну систему!
-        </p>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Програмування — це мистецтво створювати майбутнє</h1>
+      <p class="subtitle">
+        Від першого рядка коду до власного продукту — ми допомагаємо кожному стати розробником у 2025 році
+      </p>
+      <a href="#" class="btn">Почати безкоштовно →</a>
     </div>
-</section>
+  </section>
 
-<section id="languages">
-    <div class="card">
-        <h2>Популярні мови програмування</h2>
-        <p>🐍 Python — для початківців та AI</p>
-        <p>🌐 HTML + CSS — створення сайтів</p>
-        <p>⚡ JavaScript — інтерактивність сайтів</p>
-        <p>💾 C++ — ігри та потужні програми</p>
+  <section class="languages" id="languages">
+    <h2>Найпопулярніші мови 2025</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Python</h3>
+        <p>Універсальна, проста, найпопулярніша мова для AI, веб, автоматизації та Data Science</p>
+      </div>
+      <div class="card">
+        <h3>JavaScript / TypeScript</h3>
+        <p>Мова вебу. Frontend, Backend (Node.js), мобільні додатки, ігри, усе можливо</p>
+      </div>
+      <div class="card">
+        <h3>Rust</h3>
+        <p>Максимальна безпека + швидкодія. Майбутнє системного програмування</p>
+      </div>
+      <div class="card">
+        <h3>Go (Golang)</h3>
+        <p>Швидкий, простий, ідеальний для мікросервісів та хмарних систем</p>
+      </div>
+      <div class="card">
+        <h3>Kotlin</h3>
+        <p>Сучасна заміна Java. Android, backend, мультиплатформа</p>
+      </div>
+      <div class="card">
+        <h3>C# / .NET</h3>
+        <p>Ігри (Unity), корпоративні додатки, десктоп, веб, хмара</p>
+      </div>
     </div>
-</section>
+  </section>
 
-<section id="apply">
-    <h2>📚 Запис до Ліцею №14 (м. Чернівці)</h2>
-
-    <form>
-        <input type="text" placeholder="Ваше ім'я" required>
-        <input type="text" placeholder="Ваше прізвище" required>
-        <input type="email" placeholder="Email" required>
-        <input type="tel" placeholder="Номер телефону" required>
-
-        <select required>
-            <option value="">Оберіть клас</option>
-            <option>8 клас</option>
-            <option>9 клас</option>
-            <option>10 клас (ІТ напрям)</option>
-            <option>11 клас (ІТ напрям)</option>
-        </select>
-
-        <button type="submit">Подати заявку</button>
-    </form>
-</section>
-
-<footer>
-    <p>© 2026 Світ Програмування | Розроблено учнем 😎</p>
-</footer>
+  <footer>
+    <p>© 2025 CodeBit — місце, де код перетворюється на реальність</p>
+  </footer>
 
 </body>
 </html>
